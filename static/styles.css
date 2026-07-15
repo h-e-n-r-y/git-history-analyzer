@@ -1,0 +1,170 @@
+:root {
+  --bg: #0b1020;
+  --panel: #141b34;
+  --text: #eaf0ff;
+  --muted: #9cb0d9;
+  --accent: #6aa8ff;
+  --badge: #20315f;
+  --border: #253867;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #0b1020, #101836 35%, #0f1733);
+  color: var(--text);
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin: 2rem auto 3rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.hero p {
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+
+.panel,
+.repo-card {
+  background: rgba(20, 27, 52, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-top: 1rem;
+  backdrop-filter: blur(5px);
+}
+
+.controls {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+input[type="number"] {
+  background: #101833;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  width: 110px;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  color: #02183f;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.stat {
+  background: #101833;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem;
+  color: var(--muted);
+}
+
+.stat span {
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: block;
+}
+
+.meta {
+  color: var(--muted);
+  margin-top: 0.8rem;
+}
+
+.repo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.repo-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.badge {
+  background: var(--badge);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.85rem;
+  color: #d6e5ff;
+}
+
+.commit-list {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.commit-list li {
+  border-top: 1px solid var(--border);
+  padding: 0.7rem 0;
+}
+
+.commit-list li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.commit-main {
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+
+.hash {
+  background: #0f1733;
+  color: #b7ceff;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.12rem 0.35rem;
+}
+
+.commit-meta {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.commit-body {
+  margin-top: 0.45rem;
+  padding: 0.65rem;
+  background: #0d142d;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #cfddff;
+  white-space: pre-wrap;
+}
+
+.empty h2 {
+  margin-bottom: 0.4rem;
+}
+

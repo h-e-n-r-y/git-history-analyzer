@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git History Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Git History Analyzer</h1>
+      <p>Browse your commits across all nested repositories under <code>{{ base_path }}</code>.</p>
+    </header>
+
+    <section class="panel">
+      <form method="get" action="/" class="controls">
+        <label for="days">Last N days</label>
+        <input id="days" name="days" type="number" min="1" max="3650" value="{{ days }}" required />
+        <button type="submit">Generate Report</button>
+      </form>
+
+      <div class="stats">
+        <div class="stat"><span>{{ total_commits }}</span> total commits</div>
+        <div class="stat"><span>{{ repos_with_commits }}</span> repos with commits</div>
+        <div class="stat"><span>{{ total_repos_scanned }}</span> repos scanned</div>
+      </div>
+
+      <p class="meta">
+        Generated {{ generated_at }} by <strong>{{ author }}</strong>
+      </p>
+    </section>
+
+    {% if repositories %}
+      <section class="report">
+        {% for repo in repositories %}
+          <article class="repo-card">
+            <div class="repo-header">
+              <h2>{{ repo.name }}</h2>
+              <span class="badge">{{ repo.commit_count }} commits</span>
+            </div>
+
+            <ul class="commit-list">
+              {% for commit in repo.commits %}
+                <li>
+                  <div class="commit-main">
+                    <code class="hash">{{ commit.hash[:7] }}</code>
+                    <strong>{{ commit.subject }}</strong>
+                  </div>
+                  <div class="commit-meta">{{ commit.date }} - {{ commit.author }}</div>
+                  {% if commit.body %}
+                    <pre class="commit-body">{{ commit.body }}</pre>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </article>
+        {% endfor %}
+      </section>
+    {% else %}
+      <section class="panel empty">
+        <h2>No commits found</h2>
+        <p>No commits from this author in the selected period.</p>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
+
