@@ -29,6 +29,19 @@ body {
   font-size: 2rem;
 }
 
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.hero-logo {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+  flex: 0 0 auto;
+}
+
 .hero p {
   color: var(--muted);
   margin-top: 0.6rem;
