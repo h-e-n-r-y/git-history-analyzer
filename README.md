@@ -82,14 +82,14 @@ Example:
 ```json
 {
   "project_templates": {
-    "TOMS1": "https://jira.ard.de/browse/{id}",
-    "CMSEVO1": "https://jira.ard.de/browse/{id}",
-    "FID2402": "https://jira.skoda.vwgroup.com/browse/{id}"
+    "PROJECT1": "https://jira.project1.de/browse/{id}",
+    "PROJECT2": "https://jira.project2.com/browse/{id}",
+    "THIRDPROJECT": "https://jira.example3.com/browse/{id}"
   }
 }
 ```
 
-`project_templates` auto-links all IDs for a project key (for example `CMSEVO1-9999`).
+`project_templates` auto-links all IDs for a project key (for example `PROJECT1-9999`).
 
 You can add more project templates by editing `jira_links.json` and reloading the page.
 
