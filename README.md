@@ -8,6 +8,7 @@ A Python utility to analyze git commit history across all repositories under `~/
 - **Filters commits by author** - Automatically uses your configured git user
 - **Customizable time period** - Analyze the last n days (default: 7)
 - **Web UI** - Select number of days from a form and view a styled report in the browser
+- **JIRA auto-linking** - Configurable JIRA IDs are rendered as links in the web report
 - **Multiple output formats**:
   - Text report (human-readable)
   - JSON report (machine-readable)
@@ -71,6 +72,26 @@ Or with the wrapper:
 ```
 
 Then open `http://127.0.0.1:5000` and choose the number of days in the form.
+
+### JIRA Link Configuration
+
+The web UI reads JIRA mappings from `jira_links.json` and auto-links matching IDs in commit subject/body text.
+
+Example:
+
+```json
+{
+  "project_templates": {
+    "TOMS1": "https://jira.ard.de/browse/{id}",
+    "CMSEVO1": "https://jira.ard.de/browse/{id}",
+    "FID2402": "https://jira.skoda.vwgroup.com/browse/{id}"
+  }
+}
+```
+
+`project_templates` auto-links all IDs for a project key (for example `CMSEVO1-9999`).
+
+You can add more project templates by editing `jira_links.json` and reloading the page.
 
 Or using the wrapper:
 
@@ -234,5 +255,7 @@ git config --global user.email "your.email@example.com"
 ## License
 
 Feel free to modify and use as needed.
+
+
 
 

@@ -27,7 +27,7 @@
       </div>
 
       <p class="meta">
-        Generated {{ generated_at }} by <strong>{{ author }}</strong>
+        Generated {{ generated_at }} by <strong>{{ author }}</strong> - {{ jira_mappings_count }} JIRA mappings active
       </p>
     </section>
 
@@ -45,11 +45,11 @@
                 <li>
                   <div class="commit-main">
                     <code class="hash">{{ commit.hash[:7] }}</code>
-                    <strong>{{ commit.subject }}</strong>
+                    <strong>{{ commit.subject | linkify_jira }}</strong>
                   </div>
                   <div class="commit-meta">{{ commit.date }} - {{ commit.author }}</div>
                   {% if commit.body %}
-                    <pre class="commit-body">{{ commit.body }}</pre>
+                    <pre class="commit-body">{{ commit.body | linkify_jira }}</pre>
                   {% endif %}
                 </li>
               {% endfor %}

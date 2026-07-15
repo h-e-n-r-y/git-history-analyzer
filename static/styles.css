@@ -164,7 +164,18 @@ button {
   white-space: pre-wrap;
 }
 
+.jira-link {
+  color: #86bcff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.jira-link:hover {
+  color: #a8cfff;
+}
+
 .empty h2 {
   margin-bottom: 0.4rem;
 }
+
 
